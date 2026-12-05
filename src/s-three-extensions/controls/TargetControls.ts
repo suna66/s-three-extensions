@@ -1,4 +1,4 @@
-import AbstractControls, { type MouseButtons } from "./AbstractControls";
+import AbstractControls from "./AbstractControls";
 import * as THREE from "three";
 
 export default class TargetControls extends AbstractControls {
