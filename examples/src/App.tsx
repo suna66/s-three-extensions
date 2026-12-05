@@ -10,12 +10,13 @@ import {
     Raycast,
 } from "../../src/s-three-extensions";
 import * as THREE from "three";
+import TargetControls from "../../src/s-three-extensions/controls/TargetControls";
 
 class MainScene extends SceneController {
     private _cube: SceneObject | null = null;
 
     public start() {
-        this.controller = new StudioControls(this.camera, this.domElement);
+        //this.controller = new StudioControls(this.camera, this.domElement);
         this._cube = new SceneObject(() => {
             const geometry = new THREE.BoxGeometry();
             const material = new THREE.MeshNormalMaterial();
@@ -23,6 +24,10 @@ class MainScene extends SceneController {
             return mesh;
         });
         this.addSceneObject(this._cube);
+        this.controller = new TargetControls(
+            this._cube.mesh as THREE.Object3D,
+            this.domElement,
+        );
     }
 
     public update(_delta: number) {
