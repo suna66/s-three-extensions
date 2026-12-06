@@ -1,14 +1,28 @@
 {
     "name": "s-three-extensions",
     "version": "1.0.0",
+    "type": "module",
     "description": "three.js extension libraries",
     "private": true,
     "keywords": [],
     "author": "",
     "license": "MIT",
+    "main": "./src/s-three-extensions/index.ts",
+    "types": "./src/s-three-extensions/index.ts",
+    "exports": {
+        ".": {
+            "types": "./src/s-three-extensions/index.ts",
+            "default": "./src/s-three-extensions/index.ts"
+        }
+    },
     "peerDependencies": {
         "three": ">=0.160.0",
         "@dimforge/rapier3d-compat": ">=0.21.0"
+    },
+    "peerDependenciesMeta": {
+        "@dimforge/rapier3d-compat": {
+            "optional": true
+        }
     },
     "devDependencies": {
         "@dimforge/rapier3d-compat": "^0.21.0",
